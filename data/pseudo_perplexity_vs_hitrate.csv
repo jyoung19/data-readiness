@@ -1,0 +1,4 @@
+condition,pseudo_perplexity,hitrate_at_10_with_ft_s1s2,table3_row
+Unadapted (no CPT),116.2,0.88,4
+After CPT stage 1 (low+medium),50.1,0.82,10
+After CPT stage 2 (high),20.5,0.93,14

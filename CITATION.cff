@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite the paper below."
+title: "When “High Quality” Tracks “In Domain”: A Data-Readiness Case Study in Technical Retrieval — project page and re-analysis materials"
+type: software
+url: "https://jyoung19.github.io/data-readiness/"
+repository-code: "https://github.com/jyoung19/data-readiness"
+authors:
+  - family-names: Lim
+    given-names: Jooyoung
+    affiliation: "Sungkyunkwan University"
+  - family-names: Hwang
+    given-names: Kyubum
+    affiliation: "Sungkyunkwan University"
+  - family-names: Oh
+    given-names: Hayoung
+    affiliation: "Sungkyunkwan University"
+preferred-citation:
+  type: conference-paper
+  title: "When “High Quality” Tracks “In Domain”: A Data-Readiness Case Study in Technical Retrieval"
+  authors:
+    - family-names: Lim
+      given-names: Jooyoung
+    - family-names: Hwang
+      given-names: Kyubum
+    - family-names: Oh
+      given-names: Hayoung
+  collection-title: "NeurIPS 2026 Workshop on AI Data Readiness for Scientific Discovery (AIDaR)"
+  conference:
+    name: "NeurIPS 2026"
+    city: "Paris"
+    country: "FR"
+  year: 2026
+  notes: "Non-archival workshop paper"
+keywords:
+  - data readiness
+  - quality filtering
+  - domain confounding
+  - continued pretraining
+  - dense retrieval
+  - low-resource domains

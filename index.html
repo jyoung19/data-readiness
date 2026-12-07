@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When “High Quality” Tracks “In Domain” — NeurIPS 2026 AIDaR Workshop</title>
+  <meta name="description" content="Project page for “When ‘High Quality’ Tracks ‘In Domain’: A Data-Readiness Case Study in Technical Retrieval” (NeurIPS 2026 Workshop on AI Data Readiness for Scientific Discovery).">
+  <meta name="author" content="Jooyoung Lim, Kyubum Hwang, Hayoung Oh">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="When “High Quality” Tracks “In Domain”: A Data-Readiness Case Study in Technical Retrieval">
+  <meta property="og:description" content="LLM-assisted readiness tiers in a Korean power-engineering retrieval study are confounded with source domain. NeurIPS 2026 AIDaR Workshop.">
+  <meta property="og:url" content="https://jyoung19.github.io/data-readiness/">
+  <meta name="citation_title" content="When “High Quality” Tracks “In Domain”: A Data-Readiness Case Study in Technical Retrieval">
+  <meta name="citation_author" content="Lim, Jooyoung">
+  <meta name="citation_author" content="Hwang, Kyubum">
+  <meta name="citation_author" content="Oh, Hayoung">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="NeurIPS 2026 Workshop on AI Data Readiness for Scientific Discovery (AIDaR)">
+  <meta name="citation_pdf_url" content="https://jyoung19.github.io/data-readiness/paper/AIDaR2026_DataReadiness_CameraReady.pdf">
+  <link rel="icon" type="image/svg+xml" href="assets/images/LAMDA_symbol.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="lab" href="#top" aria-label="LAMDA Lab, Sungkyunkwan University — top of page">
+      <img src="assets/images/LAMDA_symbol.svg" alt="" width="26" height="30">
+      <span>LAMDA Lab <span class="muted">· Sungkyunkwan University</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#findings">Findings</a></li>
+        <li><a href="#ablation">Ablation</a></li>
+        <li><a href="#availability">Data &amp; Code</a></li>
+        <li><a href="#citation">Cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Title, authors, affiliation, venue -->
+  <section class="hero" id="top" aria-labelledby="title">
+    <div class="wrap narrow center">
+      <img class="neurips-logo" src="assets/images/NeurIPS_logo.png" alt="NeurIPS — Neural Information Processing Systems" width="220" height="95">
+      <p class="venue"><span class="venue-badge">NeurIPS 2026 · Paris</span> Workshop on AI Data Readiness for Scientific Discovery (AIDaR)</p>
+      <h1 id="title">When <span class="nb">“High Quality”</span> Tracks <span class="nb">“In Domain”</span></h1>
+      <p class="subtitle">A Data-Readiness Case Study in Technical Retrieval</p>
+
+      <ul class="authors" aria-label="Authors">
+        <li>Jooyoung Lim<sup>1,*</sup></li>
+        <li>Kyubum Hwang<sup>1,*</sup></li>
+        <li>Hayoung Oh<sup>2,†</sup></li>
+      </ul>
+      <p class="affil">
+        <sup>1</sup>Department of Applied Artificial Intelligence, <sup>2</sup>Department of Artificial Intelligence Convergence<br>
+        Sungkyunkwan University, Seoul, Republic of Korea
+      </p>
+      <p class="affil small"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</p>
+
+      <!-- 2. Links -->
+      <ul class="links" aria-label="Resources">
+        <li><a class="btn" href="paper/AIDaR2026_DataReadiness_CameraReady.pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper</a></li>
+        <li><a class="btn" href="https://neurips.cc/virtual/2026/loc/paris/162373"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M2 12h20 M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" /></svg>NeurIPS</a></li>
+        <li><span class="btn disabled" aria-disabled="true" title="The poster PDF will be added after the workshop poster is finalized"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M8 21h8 M12 17v4" /></svg>Poster <small>(soon)</small></span></li>
+        <li><a class="btn" href="https://github.com/jyoung19/data-readiness/tree/main/analysis"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6" /></svg>Code</a></li>
+        <li><a class="btn" href="https://github.com/jyoung19/data-readiness/tree/main/data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3v14c0 1.7-3.6 3-8 3s-8-1.3-8-3z M4 5c0 1.7 3.6 3 8 3s8-1.3 8-3 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>Data</a></li>
+        <li><a class="btn" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h4v6H5v-2c0-2 1-4 2-4z M15 7h4v6h-6v-2c0-2 1-4 2-4z" /></svg>BibTeX</a></li>
+      </ul>
+      <p class="workshop-link"><a href="https://aidar-workshop.github.io/2026/">AIDaR 2026 workshop website</a></p>
+    </div>
+  </section>
+
+  <!-- 3. Key findings -->
+  <section class="band" aria-labelledby="key-findings">
+    <div class="wrap">
+      <h2 id="key-findings" class="visually-hidden">Key findings</h2>
+      <ul class="stats">
+        <li class="stat">
+          <span class="stat-label">Power-engineering abstracts: corpus → high tier</span>
+          <span class="stat-value">34.0% → 55.2%</span>
+          <span class="stat-note">1.62× enrichment in the “high-quality” tier (Table 1)</span>
+        </li>
+        <li class="stat">
+          <span class="stat-label">HitRate@10: high tier alone vs. full staged schedule</span>
+          <span class="stat-value">0.92 vs. 0.93</span>
+          <span class="stat-note">A one-point gap, below what the evaluation resolves (Table 2)</span>
+        </li>
+        <li class="stat">
+          <span class="stat-label">Pretraining tokens used by the high tier alone</span>
+          <span class="stat-value">40%</span>
+          <span class="stat-note">391M of the 977M staged budget (Appendix B)</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Abstract -->
+  <section class="section" aria-labelledby="abstract">
+    <div class="wrap narrow">
+      <h2 id="abstract">Abstract</h2>
+      <p class="abstract">
+        Data-readiness pipelines increasingly use language models to score whether a corpus is fit for training, then schedule the resulting quality tiers across adaptation stages.
+        We re-analyse an industrial retrieval study in Korean power engineering, a specialized technical domain with limited in-language text, in which a 1B-token corpus was scored by an LLM-assisted rubric, split into low, medium and high tiers, and used for staged continued pretraining followed by staged contrastive fine-tuning of a multilingual retriever.
+        Recomputing the corpus composition from the reported tables, we find that the readiness tiers are substantially confounded with source domain: power-engineering abstracts make up 34.0% of the corpus but 55.2% of the high tier, while general-purpose sources are depleted by half.
+        Recent work at web scale reports that quality filters track stylistic and domain similarity as much as quality in any absolute sense. Here the confound is present by construction, because the rubric carries an explicit domain-relevance criterion, and it can be related to a retrieval outcome.
+        Consistent with this, the high tier alone reaches 0.92 HitRate@10 against 0.93 for the full staged schedule, at 40% of the pretraining tokens, and pseudo-perplexity falls monotonically across the pretraining stages while HitRate@10 does not.
+        We report these as case-specific observations, bounded by an experimental record that gives neither seeds nor per-query outcomes.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Motivation -->
+  <section class="section alt" aria-labelledby="motivation">
+    <div class="wrap narrow">
+      <h2 id="motivation">Research motivation</h2>
+      <p>Two data-readiness practices have converged in model training: <strong>model-based quality scoring</strong>, where classifiers or LLM judges label each document, and <strong>quality scheduling</strong>, where training moves from broad or noisy data early to high-quality data late.</p>
+      <p>Both are well characterised for web-scale English corpora and generative models. Much less is known about what they do in a <strong>low-resource technical domain</strong>, where the downstream task is <strong>retrieval</strong> rather than generation. This paper asks two questions of one such pipeline: what did its readiness scoring actually select, and which part of the schedule is the downstream change attributable to?</p>
+      <p class="note">Our contribution is not the pipeline, which combines established components, nor a claim that staging is effective. It is a re-analysis of the source study’s reported tables; no experiment was rerun.</p>
+    </div>
+  </section>
+
+  <!-- 6. Study overview -->
+  <section class="section" aria-labelledby="overview">
+    <div class="wrap">
+      <h2 id="overview">Study overview</h2>
+      <p class="lead narrow-text">The source study is an unpublished industrial study by the present authors. Its pipeline has four steps.</p>
+      <ol class="pipeline">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Corpus</h3>
+          <p>About 1B Korean tokens from five sources. Roughly a third are power-engineering abstracts, machine-translated from English with expert review; the rest is general and scientific text added for scale.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>Readiness scoring</h3>
+          <p>An LLM-assisted rubric of four binary criteria (domain relevance, depth and coverage, clarity and readability, utility for training), summed to 0–4: <b>Low</b> 0–1, <b>Medium</b> 2–3, <b>High</b> 4.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>Staged adaptation</h3>
+          <p>Continued pretraining (MLM with LoRA) of a multilingual retriever: stage 1 on low + medium tiers (586M tokens), stage 2 on the high tier (391M). Then an easy-to-hard contrastive fine-tuning curriculum.</p>
+        </li>
+        <li>
+          <span class="step-n">4</span>
+          <h3>Industrial evaluation</h3>
+          <p>Retrieval of gas-turbine remote-monitoring reports: 60 reports (2018–2023) and 120 expert-curated queries. A 10k query–chunk set was also held out; the study does not say which set its ablation reports.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Finding 1 -->
+  <section class="section alt" id="findings" aria-labelledby="finding1">
+    <div class="wrap">
+      <p class="kicker">Finding 1</p>
+      <h2 id="finding1">The readiness tiers are confounded with source domain</h2>
+      <p class="lead narrow-text">Because the rubric’s first criterion is domain relevance and the four criteria are summed without weighting, a document reaches the High tier only if it is judged domain-relevant. In a corpus padded with general text for scale, the tiers end up tracking domain proximity.</p>
+
+      <div class="grid-2">
+        <figure class="chart-card" aria-labelledby="fig1-title">
+          <figcaption>
+            <h3 id="fig1-title">Source composition: corpus vs. high tier</h3>
+            <p>Share of tokens from each source. Computed from the source-by-tier token counts (Table 1).</p>
+          </figcaption>
+          <div class="legend" aria-hidden="true">
+            <span><i class="key key-ref"></i>Full corpus</span>
+            <span><i class="key key-high"></i>High-quality tier</span>
+          </div>
+          <div id="chart-composition" class="chart" role="img" aria-label="Grouped bar chart of corpus share and high-tier share by source. Power-engineering abstracts 34.0% of corpus and 55.2% of high tier; Korean scientific paper QA 12.0% and 18.5%; Korean–English technical translation 8.9% and 2.7%; book corpus 33.7% and 16.3%; encyclopedia text 11.4% and 7.3%."></div>
+        </figure>
+
+        <figure class="chart-card" aria-labelledby="fig2-title">
+          <figcaption>
+            <h3 id="fig2-title">Enrichment in the high tier</h3>
+            <p>Ratio of a source’s high-tier share to its corpus share. Above 1× means over-represented in the high tier.</p>
+          </figcaption>
+          <div id="chart-enrichment" class="chart" role="img" aria-label="Bar chart of enrichment: power-engineering abstracts 1.62 times, Korean scientific paper QA 1.54, encyclopedia text 0.64, book corpus 0.48, Korean–English technical translation 0.30."></div>
+        </figure>
+      </div>
+
+      <div class="grid-2">
+        <figure class="chart-card" aria-labelledby="fig3-title">
+          <figcaption>
+            <h3 id="fig3-title">Power-engineering share of each tier</h3>
+            <p>The share rises monotonically with tier: 17.4% of Low, 20.0% of Medium, 55.2% of High (Appendix C).</p>
+          </figcaption>
+          <div id="chart-tiers" class="chart" role="img" aria-label="Bar chart: power-engineering abstracts are 17.4% of the low tier, 20.0% of the medium tier and 55.2% of the high tier, against 34.0% of the whole corpus."></div>
+        </figure>
+
+        <figure class="chart-card" aria-labelledby="fig4-title">
+          <figcaption>
+            <h3 id="fig4-title">Holdout sensitivity of the stage contrast</h3>
+            <p>The 32M-token fine-tuning holdout (12M medium, 20M high) has unreported source composition. Assigning it entirely to or away from the abstracts bounds each stage’s share (Appendix C).</p>
+          </figcaption>
+          <div class="legend" aria-hidden="true">
+            <span><i class="key key-dot"></i>Before holdout</span>
+            <span><i class="key key-range"></i>Range after any holdout assignment</span>
+          </div>
+          <div id="chart-holdout" class="chart" role="img" aria-label="Range chart: stage 1 pool share of power-engineering abstracts is 19.4% before holdout, between 17.7% and 19.8% after; stage 2 pool is 55.2% before holdout, between 52.9% and 58.1% after. The gap between stages persists."></div>
+        </figure>
+      </div>
+
+      <div class="callout narrow-text">
+        <p><strong>Reading.</strong> The stage-1 pool is 19.4% power-engineering abstracts and the stage-2 pool is 55.2%, a factor of 2.8. A staged schedule built on these tiers is therefore closer to a test of whether adaptation should <em>conclude on in-domain data</em>, a prescription domain-adaptive pretraining established years ago, than a clean test of quality scheduling.</p>
+        <p>We do not claim that the domain-relevance criterion alone caused the enrichment: depth, clarity and training-utility judgments may also favour scientific abstracts over book text, and only the summed score was retained.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Finding 2 -->
+  <section class="section" id="results" aria-labelledby="finding2">
+    <div class="wrap">
+      <p class="kicker">Finding 2</p>
+      <h2 id="finding2">The high tier alone nearly matches the full staged schedule</h2>
+      <p class="lead narrow-text">With the fine-tuning curriculum held fixed, pretraining on the high tier alone reaches 0.92 HitRate@10 against 0.93 for the staged schedule, on 40% of the pretraining tokens. The one-point difference is below what this evaluation resolves, so these results do not establish an additional benefit from the low-and-medium warm-up stage.</p>
+
+      <figure class="chart-card wide" aria-labelledby="fig5-title">
+        <figcaption>
+          <h3 id="fig5-title">Retrieval results for the five reported conditions</h3>
+          <p>Selected rows of the source study’s ablation (Table 2). The last four rows share the same easy-to-hard fine-tuning (FT S1,S2).</p>
+        </figcaption>
+        <div class="controls" role="group" aria-label="Metric">
+          <span class="controls-label" id="metric-label">Metric</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="metric-label">
+            <button type="button" role="radio" aria-checked="true" data-metric="hit">HitRate@10</button>
+            <button type="button" role="radio" aria-checked="false" data-metric="recall">Recall@10</button>
+            <button type="button" role="radio" aria-checked="false" data-metric="mrr">MRR@10</button>
+          </div>
+        </div>
+        <div id="chart-retrieval" class="chart" role="img" aria-label="Bar chart of retrieval results; see the table below the chart for values."></div>
+        <details class="table-view">
+          <summary>Show as table</summary>
+          <div class="table-scroll">
+            <table>
+              <caption class="visually-hidden">Table 2: reported retrieval results</caption>
+              <thead><tr><th scope="col">Adaptation</th><th scope="col" class="num">CPT tokens</th><th scope="col" class="num">HitRate@10</th><th scope="col" class="num">Recall@10</th><th scope="col" class="num">MRR@10</th></tr></thead>
+              <tbody id="table2-body"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="fig-note">Descriptive comparison only. The source study gives no sample size for the ablation, no seeds and no variance, and does not identify which evaluation set it reports (Appendix E). 0.92 and 0.93 should not be read as statistically equivalent or as different.</p>
+      </figure>
+
+      <div class="grid-2">
+        <figure class="chart-card" aria-labelledby="fig6-title">
+          <figcaption>
+            <h3 id="fig6-title">Continued-pretraining token budget</h3>
+            <p>Tokens used by each pretraining condition that is followed by the full fine-tuning curriculum.</p>
+          </figcaption>
+          <div id="chart-budget" class="chart" role="img" aria-label="Bar chart of pretraining tokens: high tier only 391M tokens with HitRate@10 0.92; aggregated pool 977M with 0.89; staged schedule 977M with 0.93."></div>
+        </figure>
+
+        <div class="text-card">
+          <h3>What the comparisons say</h3>
+          <ul class="plain">
+            <li><strong>Fine-tuning alone</strong> moves HitRate@10 from 0.82 to 0.88; the three CPT variants add one to five further points. We read these differences descriptively.</li>
+            <li><strong>Staged vs. aggregated.</strong> At the same 977M-token budget, the staged schedule exceeds the aggregated pool by four points (0.93 vs. 0.89). Its direction favours ordering, but its magnitude is at the edge of what the evaluation resolves.</li>
+            <li><strong>Confounds.</strong> The staged run is two sequential adaptations, each with its own warm-up and decay, so the conditions differ in optimization schedule as well as data order.</li>
+            <li><strong>Non-monotonic effects.</strong> Adding the easy fine-tuning stage lowers HitRate@10 after stage-1-only pretraining (0.86 → 0.82) but not in the other conditions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Finding 3 -->
+  <section class="section alt" aria-labelledby="finding3">
+    <div class="wrap">
+      <p class="kicker">Finding 3</p>
+      <h2 id="finding3">Intrinsic metrics are not a calibrated surrogate for retrieval readiness</h2>
+      <p class="lead narrow-text">Pseudo-perplexity on the industrial report text falls monotonically across the pretraining stages, clear evidence that the model absorbed the language of the domain. With fine-tuning held fixed, HitRate@10 over the same three conditions does not. The two are different quantities on different scales, so they are shown on separate charts; the point is that their orderings disagree.</p>
+
+      <div class="grid-2">
+        <figure class="chart-card" aria-labelledby="fig7-title">
+          <figcaption>
+            <h3 id="fig7-title">Pseudo-perplexity <span class="dir">(lower is better)</span></h3>
+            <p>Masked-LM pseudo-perplexity on industrial report text, by pretraining stage.</p>
+          </figcaption>
+          <div id="chart-ppl" class="chart" role="img" aria-label="Line chart: pseudo-perplexity is 116.2 with no continued pretraining, 50.1 after stage 1, and 20.5 after stage 2."></div>
+        </figure>
+        <figure class="chart-card" aria-labelledby="fig8-title">
+          <figcaption>
+            <h3 id="fig8-title">HitRate@10 with FT S1,S2 <span class="dir">(higher is better)</span></h3>
+            <p>Same three pretraining conditions, with the full fine-tuning curriculum (Table 3 rows 4, 10, 14).</p>
+          </figcaption>
+          <div id="chart-hit" class="chart" role="img" aria-label="Line chart: HitRate@10 is 0.88 with no continued pretraining, 0.82 after stage 1, and 0.93 after stage 2."></div>
+        </figure>
+      </div>
+      <p class="callout narrow-text">A readiness pipeline that validated its staging decisions on pseudo-perplexity alone would have recorded stage 1 as a large improvement, whereas on the retrieval task that condition is the weakest of the three.</p>
+    </div>
+  </section>
+
+  <!-- 10. Complete ablation -->
+  <section class="section" aria-labelledby="ablation">
+    <div class="wrap">
+      <h2 id="ablation">Complete ablation results</h2>
+      <p class="lead narrow-text">All 14 settings as reported in the source study (Appendix A, Table 3). Highlighted rows are those selected for Table 2. Click a column header to sort.</p>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="only-selected"> Show only the rows used in Table 2</label>
+      </div>
+      <div class="table-scroll">
+        <table class="ablation" id="ablation-table">
+          <caption class="visually-hidden">Table 3: complete ablation as reported in the source study</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="row">#</button></th>
+              <th scope="col"><button type="button" data-sort="setting">Setting</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="hit">HitRate@10</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="recall">Recall@10</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="mrr">MRR@10</button></th>
+            </tr>
+          </thead>
+          <tbody id="ablation-body"></tbody>
+        </table>
+      </div>
+      <p class="fig-note">CPT: continued pretraining; unsubscripted CPT pools the tiers into a single run. CPT S1: low + medium tiers; CPT S2: high tier. FT S1: random negatives (50k triplets); FT S2: hard negatives (30k examples). The easy fine-tuning stage alone is not beneficial (row 2 falls below the base model), and its effect after pretraining is non-monotonic (rows 9→10 vs. 6→7 and 12→13). Without repeated runs the source of these effects cannot be identified.</p>
+    </div>
+  </section>
+
+  <!-- 11. Implications -->
+  <section class="section alt" aria-labelledby="implications">
+    <div class="wrap">
+      <h2 id="implications">Implications for data-readiness practice</h2>
+      <div class="grid-3">
+        <article class="text-card">
+          <h3>Report tier composition</h3>
+          <p>The confound was recoverable from data the source study had already published, but it was not reported. A source-by-tier composition table is nearly free and shows whether a composite score has collapsed onto a single latent variable. This matters most for automated and agentic readiness assessment.</p>
+        </article>
+        <article class="text-card">
+          <h3>Allocate adaptation compute</h3>
+          <p>If tiers are domain-confounded, most of the benefit sits in the top tier: here, adapting on it alone was nearly as effective at 40% of the token budget. The saving is in adaptation compute, not curation effort, since every document still had to be scored.</p>
+        </article>
+        <article class="text-card">
+          <h3>Validate on the target task</h3>
+          <p>Pseudo-perplexity tracked domain adaptation faithfully and downstream retrieval readiness poorly. Intrinsic metrics should not be relied on alone as readiness proxies; readiness claims should be validated against the task the data are prepared for.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Limitations -->
+  <section class="section" id="limitations" aria-labelledby="limits">
+    <div class="wrap narrow">
+      <h2 id="limits">Limitations</h2>
+      <ul class="limits">
+        <li><strong>A single case.</strong> One domain, one language, one retriever, one experimental series. No experiment was rerun.</li>
+        <li><strong>Unidentified evaluation set.</strong> The source study evaluated on both a 10k query–chunk set and the 120-query industrial set, then reported one table without saying which. We therefore attach no sample size to the ablation.</li>
+        <li><strong>Limited resolution.</strong> The industrial set is small (120 queries over 60 reports), and there are no seeds, variance or per-query outcomes. If the ablation reports that set, a four-point HitRate@10 difference is about five queries, with an unpaired binomial standard error of about 3.7 points. This is a derived precision bound, not a significance test.</li>
+        <li><strong>Ordering is not isolated.</strong> The staged and aggregated conditions also differ in optimization schedule.</li>
+        <li><strong>Summed LLM judgments.</strong> Quality labels are summed binary LLM judgments, subject to known judge biases. Only the sum was retained, so tier composition cannot be attributed to a single criterion.</li>
+        <li><strong>Scope.</strong> The task is gas-turbine report retrieval, not power-grid control; we claim nothing about physical-system safety or discovery outcomes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13. Data & code availability -->
+  <section class="section alt" aria-labelledby="availability">
+    <div class="wrap">
+      <h2 id="availability">Data &amp; code availability</h2>
+      <div class="grid-2">
+        <div class="text-card">
+          <h3>Not available</h3>
+          <ul class="plain">
+            <li>The industrial remote-monitoring reports and queries are private records that cannot be released.</li>
+            <li>The source study’s training, scoring and evaluation code, model checkpoints and logs are unavailable.</li>
+            <li>No per-document scores or per-query outcomes survive.</li>
+          </ul>
+        </div>
+        <div class="text-card">
+          <h3>Released with this page</h3>
+          <ul class="plain">
+            <li><a href="https://github.com/jyoung19/data-readiness/tree/main/data"><code>data/</code></a>: the aggregate values reported in the paper (Tables 2–4 and §4), as CSV.</li>
+            <li><a href="https://github.com/jyoung19/data-readiness/tree/main/analysis"><code>analysis/reanalysis.py</code></a>: new code, written for this re-analysis, that recomputes the composition shares, enrichment, token budget, holdout bounds and precision bound from those tables and checks them against the paper. It is not the source study’s code.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Citation -->
+  <section class="section" id="citation" aria-labelledby="cite">
+    <div class="wrap narrow">
+      <h2 id="cite">Citation</h2>
+      <div class="bibtex">
+        <button type="button" class="copy" id="copy-bibtex" aria-describedby="copy-status">Copy</button>
+        <span id="copy-status" class="visually-hidden" aria-live="polite"></span>
+<pre><code id="bibtex-code">@inproceedings{lim2026highquality,
+  title     = {When ``High Quality'' Tracks ``In Domain'': A Data-Readiness
+               Case Study in Technical Retrieval},
+  author    = {Lim, Jooyoung and Hwang, Kyubum and Oh, Hayoung},
+  booktitle = {NeurIPS 2026 Workshop on AI Data Readiness for
+               Scientific Discovery (AIDaR)},
+  address   = {Paris, France},
+  year      = {2026},
+  note      = {Non-archival workshop paper}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Acknowledgments + 16. Contact -->
+  <section class="section alt" aria-labelledby="ack">
+    <div class="wrap">
+      <div class="grid-2">
+        <div>
+          <h2 id="ack">Acknowledgments</h2>
+          <p class="small-text">This research was supported by the Sports and Tourism R&amp;D Program through the Korea Creative Content Agency (KOCCA), funded by the Ministry of Culture, Sports and Tourism in 2024, under the project titled “Development of game-based digital therapeutics technology for adolescent mental health (psychological and behavioral control) management” (grant number: RS-2024-00344893).</p>
+        </div>
+        <div>
+          <h2 id="contact">Contact</h2>
+          <ul class="contact">
+            <li>Jooyoung Lim — <a href="mailto:young19@g.skku.edu">young19@g.skku.edu</a></li>
+            <li>Kyubum Hwang — <a href="mailto:bany1111@g.skku.edu">bany1111@g.skku.edu</a></li>
+            <li>Hayoung Oh (corresponding) — <a href="mailto:hyoh79@skku.edu">hyoh79@skku.edu</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="logos">
+      <img src="assets/images/LAMDA_symbol.svg" alt="LAMDA Lab" height="40">
+      <img src="assets/images/SKKU_emblem.svg" alt="Sungkyunkwan University" height="44">
+      <img class="logo-neurips" src="assets/images/NeurIPS_logo.png" alt="NeurIPS" height="40">
+    </div>
+    <p>LAMDA Lab · Sungkyunkwan University<br>NeurIPS 2026 · AI Data Readiness for Scientific Discovery Workshop · Paris, France</p>
+  </div>
+</footer>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+pool,pe_share_pct_before_holdout,lower_bound_pct_after_holdout,upper_bound_pct_after_holdout
+Corpus (all tiers),34.0,,
+Stage 1 pool (low+medium),19.4,17.7,19.8
+Stage 2 pool (high),55.2,52.9,58.1

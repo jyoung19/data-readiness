@@ -1,0 +1,6 @@
+adaptation,cpt_tokens_M,hitrate_at_10,recall_at_10,mrr_at_10,table3_row
+"Base retriever, no adaptation",,0.82,0.60,0.54,1
+FT S1;S2 only,0,0.88,0.63,0.62,4
+CPT aggregated + FT S1;S2,977,0.89,0.66,0.66,7
+CPT high tier only + FT S1;S2,391,0.92,0.66,0.69,13
+CPT staged (S1->S2) + FT S1;S2,977,0.93,0.68,0.70,14

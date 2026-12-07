@@ -1,0 +1,6 @@
+source,tokens_M,corpus_share_pct,high_tier_share_pct,enrichment_x
+Power-engineering abstracts,343,34.0,55.2,1.62
+Korean scientific paper QA,121,12.0,18.5,1.54
+Korean-English technical translation,90,8.9,2.7,0.3
+Book corpus,340,33.7,16.3,0.48
+Encyclopedia text,115,11.4,7.3,0.64
