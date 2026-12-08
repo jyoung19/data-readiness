@@ -68,6 +68,9 @@ h1 .nb { white-space: nowrap; }
 .affil { color: var(--ink-2); font-size: .95rem; margin-bottom: .3rem; }
 .affil.small { font-size: .85rem; }
 .links { list-style: none; padding: 0; margin: 1.6rem 0 .6rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.links > li { display: flex; margin: 0; padding: 0; }
+/* Keep the gaps even if a browser extension injects an icon next to PDF/external links */
+.links > li > :not(.btn) { display: none !important; }
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--navy-900); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
 .btn:hover { background: var(--navy-700); color: #fff; }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
