@@ -27,7 +27,7 @@ These are case-specific observations, bounded by an experimental record that giv
 |---|---|
 | `index.html`, `assets/` | Static project page (no build step, no external libraries) |
 | `paper/` | Camera-ready paper PDF |
-| `poster/` | Workshop poster (to be added) |
+| `poster/` | Workshop poster (PDF, 610 × 850 mm) |
 | `data/` | Aggregate values **as reported in the paper** (Tables 2–4, §4) as CSV, plus files derived from them |
 | `analysis/reanalysis.py` | **New** re-analysis code that recomputes the paper's composition, budget and bound figures from `data/` |
 
